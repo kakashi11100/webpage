@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Portal | Web Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --error: #ef4444;
+            --success: #22c55e;
+            --accent: #eff6ff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; }
+        .hidden { display: none !important; }
+
+        /* --- Hero Section --- */
+        #hero { padding: 20px 0; text-align: center; }
+        /* Height and Width are controlled here for responsiveness */
+        .hero-img { 
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            border-radius: 16px; 
+            margin-bottom: 24px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+        }
+        h1 { font-size: 1.8rem; margin-bottom: 8px; font-weight: 700; color: var(--primary); }
+        .badge { display: inline-block; background: var(--accent); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+
+        .info-card { background: white; padding: 24px; border-radius: 16px; text-align: left; margin-bottom: 24px; border: 1px solid #e2e8f0; }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .detail-item { font-size: 0.85rem; font-weight: 500; }
+        .detail-item span { color: var(--text-light); display: block; font-size: 0.75rem; }
+
+        /* --- Form Elements --- */
+        .card { background: var(--card); padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); margin-top: 20px; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.85rem; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 1rem; outline: none; }
+        input:focus { border-color: var(--primary); }
+        
+        .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+        .checkbox-group input { width: auto; margin-top: 4px; }
+        .checkbox-group label { font-weight: 400; font-size: 0.85rem; color: var(--text-light); }
+
+        .btn { background: var(--primary); color: white; padding: 16px; border-radius: 12px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%; transition: 0.2s; }
+        .btn:disabled { background: var(--text-light); cursor: not-allowed; }
+
+        /* --- Thank You Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;
+            z-index: 1000; padding: 20px;
+        }
+        .modal-content {
+            background: white; padding: 40px 30px; border-radius: 20px; text-align: center;
+            max-width: 400px; width: 100%; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .success-icon { font-size: 50px; color: var(--success); margin-bottom: 20px; }
+
+        .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s infinite linear; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <section id="hero">
+            <span class="badge">Registration Open</span>
+            <h1>Web Development Internship</h1>
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Laptop" class="hero-img">
+
+            <div class="info-card">
+                <div class="details-grid">
+                    <div class="detail-item"><span>Duration</span>10 Days</div>
+                    <div class="detail-item"><span>Mode</span>Online</div>
+                    <div class="detail-item"><span>Type</span>Free (Unpaid)</div>
+                    <div class="detail-item"><span>Outcome</span>Certificate</div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-light);">Hands-on tasks and a mini project to boost your career.</p>
+            </div>
+            <button class="btn" onclick="showSection('auth-section')">Apply Now</button>
+        </section>
+
+        <section id="auth-section" class="hidden">
+            <div class="card">
+                <h2 id="auth-title" style="margin-bottom: 20px;">Get Started</h2>
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="auth-email" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="auth-pass" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn">Continue</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--primary); cursor: pointer;" onclick="toggleAuth()">Toggle Login / Register</p>
+                </form>
+            </div>
+        </section>
+
+        <section id="app-section" class="hidden">
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">Your Application</h2>
+                <form id="intern-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" id="form-email" readonly style="background: #f1f5f9;">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" placeholder="10-digit mobile" required>
+                    </div>
+                    <div class="form-group">
+                        <label>College Name</label>
+                        <input type="text" name="college" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-group">
+                            <label>Course / Degree</label>
+                            <input type="text" name="course" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Year / Semester</label>
+                            <input type="text" name="year" placeholder="e.g. 2nd Year" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Skill Level</label>
+                        <select name="skillLevel">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Resume Link</label>
+                        <input type="url" name="resume" placeholder="Google Drive/LinkedIn Link" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Code</label>
+                        <input type="text" name="referral" id="ref-field">
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="avail" required>
+                        <label for="avail">I confirm availability for 10 days.</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree this is a Free internship with no stipend.</label>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn">Submit Application</button>
+                </form>
+            </div>
+        </section>
+
+        <div id="thank-you-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="success-icon">✓</div>
+                <h2>Thank You!</h2>
+                <p style="color: var(--text-light); margin: 15px 0 25px;">Your application has been successfully submitted. We will contact you via email soon.</p>
+                <button class="btn" onclick="location.reload()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+        let isLogin = true;
+
+        // Auto-fill referral
+        window.onload = () => {
+            const params = new URLSearchParams(window.location.search);
+            const refCode = params.get('ref');
+            if (refCode) document.getElementById('ref-field').value = refCode;
+        };
+
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function toggleAuth() {
+            isLogin = !isLogin;
+            document.getElementById('auth-title').innerText = isLogin ? 'Login' : 'Create Account';
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('form-email').value = document.getElementById('auth-email').value;
+            showSection('app-section');
+        });
+
+        document.getElementById('intern-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span> Submitting...`;
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                // Post to Google Sheets
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(data)
+                });
+                
+                // Show Thank You Popup
+                document.getElementById('thank-you-modal').classList.remove('hidden');
+            } catch (error) {
+                alert("Something went wrong. Please try again.");
+                btn.disabled = false;
+                btn.innerHTML = `Submit Application`;
+            }
+        });
+    </script>
+</body>
+</html>
